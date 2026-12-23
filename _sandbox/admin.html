@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="theme-color" content="#073f43" /><title>
+    Island Gully Falls · Staff
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font: 15px/1.5 system-ui;
+      color: #143f41;
+      background: #f2f7f5;
+    }
+    header {
+      background: #073f43;
+      color: white;
+    }
+    header > div,
+    main {
+      width: min(1180px, 94vw);
+      margin: auto;
+      padding: 18px 0;
+    }
+    header > div,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header img {
+      width: 92px;
+      background: white;
+      padding: 5px;
+      border-radius: 12px;
+    }
+    header strong {
+      font-size: 20px;
+      margin-right: auto;
+    }
+    .badge {
+      background: #ffe4a3;
+      color: #694207;
+      border-radius: 6px;
+      font-size: 12px;
+      padding: 6px 10px;
+      font-weight: 750;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    section,
+    article {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #dae7e4;
+      margin: 14px 0;
+      overflow: auto;
+    }
+    button,
+    input,
+    select,
+    a {
+      font: inherit;
+      border-radius: 9px;
+      padding: 10px 13px;
+      border: 1px solid #c2d9d4;
+      max-width: 100%;
+    }
+    button,
+    a {
+      font-weight: 650;
+      background: #007565;
+      color: white;
+      cursor: pointer;
+      border: 0;
+      text-decoration: none;
+    }
+    button:hover {
+      filter: brightness(0.91);
+    }
+    button.alt,
+    nav button {
+      background: #e0eeea;
+      color: #174c48;
+    }
+    nav button.on {
+      background: #073f43;
+      color: white;
+    }
+    nav {
+      margin: 14px 0;
+      gap: 6px;
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    input {
+      font-size: 16px;
+      min-width: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e6efed;
+    }
+    th {
+      color: #527572;
+      font-size: 12px;
+      background: #f5f9f8;
+    }
+    td button {
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .metrics article {
+      margin: 0;
+    }
+    .metrics strong {
+      display: block;
+      font-size: 25px;
+      letter-spacing: -0.03em;
+    }
+    .muted,
+    small {
+      color: #50716d;
+    }
+    .banner {
+      background:
+        linear-gradient(90deg, #003739f5, #00434077),
+        url(/falls.webp) center 52% / cover;
+      color: white;
+      padding: 32px;
+      border: 0;
+    }
+    .banner p {
+      margin: 0;
+    }
+    .login {
+      max-width: 440px;
+      margin: 5vh auto;
+    }
+    .login input {
+      width: 100%;
+    }
+    .login button {
+      width: 100%;
+      margin-top: 12px;
+    }
+    #message:not(:empty) {
+      position: sticky;
+      top: 5px;
+      z-index: 1;
+      background: #fff0c8;
+      color: #6b3900;
+      padding: 14px;
+      border-radius: 10px;
+    }
+    video {
+      width: min(100%, 480px);
+      display: block;
+      border-radius: 14px;
+    }
+    video:not([src]) {
+      max-height: 48vh;
+    }
+    video[hidden],
+    [hidden] {
+      display: none !important;
+    }
+    #scanResult {
+      padding: 15px;
+      background: #e6f4ed;
+      margin: 12px 0;
+      border-radius: 12px;
+      font-size: 19px;
+    }
+    #scanResult:empty {
+      display: none;
+    }
+    #scanResult.bad {
+      background: #ffe0d9;
+      color: #822716;
+    }
+    #scanResult button {
+      display: block;
+      margin-top: 12px;
+    }
+    #view img {
+      max-height: 65px;
+    }
+    form.row {
+      align-items: end;
+    }
+    #login {
+      display: grid;
+      gap: 10px;
+    }
+    #login[hidden] {
+      display: none;
+    }
+    nav {
+      overflow: auto;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #58746e;
+    }
+  </style>
+  <header>
+    <div>
+      <img src="/logo.webp" alt="Island Gully Falls" /><strong id="title"
+        >Operations</strong
+      ><span class="badge">SANDBOX · NO ADMISSION</span
+      ><button hidden id="logout">Sign out</button>
+    </div>
+  </header>
+  <main>
+    <div id="message" role="alert"></div>
+    <section class="login" id="signin">
+      <h1 id="welcome">Staff sign-in</h1>
+      <p>Island Gully Falls · Ocho Rios</p>
+      <form id="login">
+        <label
+          >Email<input
+            type="email"
+            autocomplete="username"
+            required
+            id="email" /></label
+        ><label
+          >Password<input
+            type="password"
+            required
+            autocomplete="current-password"
+            id="password" /></label
+        ><button>Sign in</button>
+      </form>
+    </section>
+    <div hidden id="workspace">
+      <div id="controls">
+        <nav id="tabs"></nav>
+        <div class="row">
+          <input type="month" aria-label="Reporting month" id="month" /><button
+            id="refresh"
+            class="alt"
+          >
+            Refresh</button
+          ><small>Jamaica time · USD · Simulated transactions only</small>
+        </div>
+      </div>
+      <div id="view"></div>
+    </div>
+  </main>
+  <footer>Island Gully Falls · VMM sandbox</footer>
+  <script src="/jsqr.js"></script>
+  <script src="/admin.js"></script>
+</html>

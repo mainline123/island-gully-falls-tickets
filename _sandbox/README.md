@@ -1,28 +1,22 @@
-# Island Gully Falls · local booking sandbox
+# Island Gully Falls | staff and booking sandbox
 
-This is a local Phase 1 build for VMM and Kacey. Use fictional guests only. No card fields, external payments, email delivery, SMS, admission or commission payouts. The published GitHub Pages site is unchanged. Do not upload this HTML by itself. Its API needs a running server.
+Local test software only. No admission, external payments, commissions owed, customer email delivery or SMS. Use fictional data. Never upload the contents of the Windows user profile's .igf-test directory. It contains guest data, ticket codes and private login material.
 
-## Try a booking on Windows
+## Windows
 
-With Node 24 installed, double-click Start-Sandbox.cmd from the extracted folder. First run installs the locked dependencies if missing. Keep the terminal open. Stop with Ctrl+C. On another operating system use npm ci then npm start.
+Use Node 24 and npm ci. Start-Sandbox.cmd runs the local booking service. The local machine already provisioned for VMM has separate Firebase test accounts. Double-click Staff-Login.cmd and select administrator or entrance. The launcher starts the server if needed and opens a private credential window. Copy the email and password to the local login page and close the window. Only run on a trusted Windows profile. Sign out between operators. Sessions expire after 30 minutes.
 
-- Open http://127.0.0.1:4782/?ref=operator01 on the server computer. Use a fresh private window for a direct booking. IDs operator01 through operator10 are fictional. The last explicit link in a tab wins. Unknown or inactive referrals block checkout.
-- Choose a date and quantities. Use Sample Guest and guest@example.invalid. Review and simulate decline. No tickets or credit should appear.
-- Try again and simulate approval. Compare the guest and IGF previews. Scan each QR as text. Each contains an opaque IGF-TEST identifier without guest information. No scan grants admission.
-- Refresh the confirmation to retrieve the same tickets. New booking clears the current order in the tab and keeps the referral. Closing a tab may lose the recovery token. Separate bookings are separate test sales.
-- Run npm test with Microsoft Edge installed for the mobile browser test. This uses an isolated in-memory database.
+- http://127.0.0.1:4782/?ref=operator01 opens the admission-only checkout. Operators 01–10 are fictional. Referral links and QR codes work on the sandbox computer only.
+- http://127.0.0.1:4782/admin includes test sales, bookings, customer and consent exports, logos, statements, simulated payouts, reversals, ticket history and scanning.
+- http://127.0.0.1:4782/gate uses a separate account with access to ticket checks and test redemption only. Choose today's Jamaica date in checkout. Approve a test booking and save one QR image. Load that image on the gate page or point the camera at the QR. Confirm redemption once. Repeat to verify rejection. Camera access requires permission. The scanner does not grant entry or work offline.
+- A phone cannot reach this computer using its own loopback URL. A shared HTTPS backend with protected deployment and mobile device testing is needed before field use.
 
-## Review of mainline123/island-gully-falls-tickets
+## Reporting
 
-Reviewed snapshot 9dfc3b036d064c6d1f74f220de76fad13c8a1918. The original four files provide responsive visuals, guest fields, ticket counts, USD totals, referral label, browser-only simulated checkout, guest and staff previews, mail draft and one shared demo QR. Approval used a browser-generated reference while the guest preview showed a fixed sample reference. No persistent bookings, payment verification, unique issuance, staff authentication or referral accounting were present.
+Daily figures and Monday-based weeks use Jamaica time. Monthly commission reports use approval month. No commission until a policy is saved for that month. Both configured thresholds apply, with zero disabling either condition. Non-retroactive rates apply to the entire booking crossing the tier. A reversal recalculates the original month. Negative balances indicate a test overpayment. All payouts are simulated. Booking export follows the search filter. Marketing export takes only latest settled approved bookings with opt-in per normalized email. Do not use for real campaigns.
 
-The local build keeps the logo, waterfall, layout and illustrative prices. A loopback Node server validates visits against Jamaica's date and prices adults at USD 25 and children at USD 15 in integer cents. Review freezes the order. The simulator commits the first outcome, test tickets and optional attribution in one SQLite transaction. Replays return the stored result. Marketing opt-in is independent of ticket issuance. The previews use the same booking record. No mail draft or outbound messaging is wired up.
+## Development
 
-## Storage and boundaries
+Run npm test with Microsoft Edge. The test server uses an isolated in-memory database and test verifier. Set IGF_TEST_AUTH=firebase to exercise the two local Firebase test accounts. No access is granted by email alone. The server checks the exact Firebase UID for each role. Sign-up is disabled. The Windows account protects the local passwords with DPAPI. For a new trusted Windows installation only, provision.cjs and provision.cjs gate run via Node with the signed-in global Firebase CLI and create new sandbox users. They are not deployment scripts.
 
-The database is %USERPROFILE%\\.igf-test\\sandbox.sqlite outside the project. It stores contact fields, optional consent time, visit date, quantities, totals, status, referral, test ticket tokens and timestamps. Pending reviews and declined attempts persist. There is no automatic expiry. Delete only this sandbox database after stopping the server if a reset is required. Anyone with file access can read it. Never share it. The server binds only to 127.0.0.1 and serves an explicit file list. The per-tab order key allows confirmation recovery. There is no production authentication or public hosting. Test attribution is not a payable ledger.
-
-## Before deployment
-
-- Phase 2 requires authenticated staff, admin and operator roles with server-side record isolation, operator maintenance, attendance scanning and atomic redemption, cancellations, refunds, reporting, exports and consent withdrawals. Define configurable 10/20/30 percent tiers after Kacey specifies monthly thresholds, count rules and retroactivity. Do not pay commissions from simulated outcomes.
-- Phase 3 requires separate production infrastructure, an approved IGF merchant account, server-side provider verification including amount, currency and event deduplication, approved transactional sender, data retention policy, security review, staff training and launch authorization. No production flag can enable the simulator as a processor.
+SQLite remains the local system of record. All collections are closed to Firestore clients. No synchronization or cloud booking API is enabled. Do not publish the dashboard as a standalone GitHub Pages site. Before deployment provide managed staff provisioning and revocation, secure hosting, role-scoped storage, operational audit and retention controls, payment verification and real device acceptance tests.

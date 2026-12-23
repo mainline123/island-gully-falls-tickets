@@ -13,7 +13,7 @@ function today() {
     timeZone: "America/Jamaica",
   }).format(new Date());
 }
-function sandbox(filename) {
+function sandbox(filename, verify) {
   const db = new DatabaseSync(filename);
   db.exec(`PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS operators(id TEXT PRIMARY KEY,active INTEGER NOT NULL DEFAULT 1);
@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS test_attribution(booking TEXT PRIMARY KEY REFERENCES 
     db.prepare("INSERT OR IGNORE INTO operators(id) VALUES(?)").run(
       "operator" + String(i).padStart(2, "0"),
     );
+  const staff = require("./management")(db, verify);
   const active = (id) =>
     db.prepare("SELECT id FROM operators WHERE active=1 AND id=?").get(id);
   const find = (id) => db.prepare("SELECT * FROM bookings WHERE id=?").get(id);
@@ -133,6 +134,10 @@ CREATE TABLE IF NOT EXISTS test_attribution(booking TEXT PRIMARY KEY REFERENCES 
     return find(id);
   }
   const files = {
+    "/gate": ["admin.html", "text/html; charset=utf-8"],
+    "/admin": ["admin.html", "text/html; charset=utf-8"],
+    "/admin.js": ["admin.js", "text/javascript"],
+    "/jsqr.js": ["node_modules/jsqr/dist/jsQR.js", "text/javascript"],
     "/": ["index.html", "text/html; charset=utf-8"],
     "/app.js": ["app.js", "text/javascript; charset=utf-8"],
     "/falls.webp": ["falls.webp", "image/webp"],
@@ -165,7 +170,10 @@ CREATE TABLE IF NOT EXISTS test_attribution(booking TEXT PRIMARY KEY REFERENCES 
       req.setEncoding("utf8");
       for await (const chunk of req) {
         raw += chunk;
-        check(raw.length < 4096, "Request too large");
+        check(
+          raw.length < (route === "/staff/operator" ? 165000 : 4096),
+          "Request too large",
+        );
       }
       let x;
       try {
@@ -177,9 +185,15 @@ CREATE TABLE IF NOT EXISTS test_attribution(booking TEXT PRIMARY KEY REFERENCES 
         x && typeof x === "object" && !Array.isArray(x),
         "Expected an order",
       );
+      if (route.startsWith("/staff/"))
+        return res.end(JSON.stringify(await staff.handle(route, x, req, res)));
       if (route === "/referral")
         return res.end(
           JSON.stringify({
+            brand:
+              typeof x.operator === "string" && active(x.operator)
+                ? staff.brand(x.operator)
+                : null,
             active: typeof x.operator === "string" && !!active(x.operator),
           }),
         );
@@ -194,6 +208,7 @@ CREATE TABLE IF NOT EXISTS test_attribution(booking TEXT PRIMARY KEY REFERENCES 
         else if (route === "/resume") b = find(x.id);
       }
       check(b, "Test booking unavailable");
+      b.brand = b.operator ? staff.brand(b.operator) : null;
       const rows = db
         .prepare(
           "SELECT code,kind,status FROM tickets WHERE booking=? ORDER BY rowid",
@@ -202,7 +217,10 @@ CREATE TABLE IF NOT EXISTS test_attribution(booking TEXT PRIMARY KEY REFERENCES 
       b.tickets = await Promise.all(
         rows.map(async (t) => ({
           ...t,
-          qr: await QR.toDataURL(t.code, { scale: 7, margin: 4 }),
+          qr:
+            b.status !== "test-approved" || t.status !== "TEST ONLY"
+              ? null
+              : await QR.toDataURL(t.code, { scale: 7, margin: 4 }),
         })),
       );
       res.end(JSON.stringify(b));

@@ -86,7 +86,7 @@ async function load(route, payload) {
       b.reference,
       b.visit,
       b.adult + " adult · " + b.child + " child · " + fmt(b.cents / 100),
-      b.operator || "Direct booking",
+      b.brand?.name || b.operator || "Direct booking",
     ].join("\n");
     if (b.status === "pending") {
       title.textContent = "Review your test booking";
@@ -102,9 +102,12 @@ async function load(route, payload) {
         load("simulate", { id: b.id, decision: "decline" }),
       );
       action(buttons, "Edit details", edit);
-    } else if (b.status === "test-declined") {
-      title.textContent = "Test payment declined";
-      add(body, "p", "No tickets or referral credit issued.");
+    } else if (["test-declined", "cancelled", "refunded"].includes(b.status)) {
+      title.textContent =
+        b.status === "test-declined"
+          ? "Test payment declined"
+          : "Booking · " + b.status;
+      add(body, "p", "No active tickets or referral credit.");
       action(buttons, "Try again", edit);
     } else {
       function preview(staff) {
@@ -130,6 +133,10 @@ async function load(route, payload) {
         if (!staff)
           b.tickets.forEach((t, i) => {
             const fig = add(body, "figure", "");
+            if (!t.qr) {
+              add(fig, "figcaption", t.kind + " · " + t.status);
+              return;
+            }
             const img = add(fig, "img", "");
             img.src = t.qr;
             img.alt = "Test QR " + (i + 1);
@@ -194,10 +201,17 @@ async function start() {
   const id = sessionStorage.getItem("order");
   if (op !== null) {
     $("ref").hidden = false;
-    const { active } = await api("referral", { operator: op });
+    const { active, brand } = await api("referral", { operator: op });
     $("ref").textContent = active
-      ? "Referred by " + op
+      ? "Referred by " + (brand?.name || op)
       : "Unknown or inactive referral. Check your link.";
+    if (active && brand?.logo) {
+      const img = document.createElement("img");
+      img.src = brand.logo;
+      img.style =
+        "display:block;max-width:165px;max-height:72px;margin-bottom:10px";
+      $("ref").prepend(img);
+    }
     if (!active && !id) return;
   }
   review.disabled = false;

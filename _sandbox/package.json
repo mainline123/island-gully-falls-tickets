@@ -1,16 +1,16 @@
 {
   "dependencies": {
+    "jsqr": "^1.4.0",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "jsqr": "^1.4.0",
     "playwright-core": "^1.66.1",
     "pngjs": "^7.0.0",
     "prettier": "^3.10.3"
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test.js"
+    "test": "node --test test.js staff.test.js"
   },
   "name": "igf-local-sandbox",
   "private": true
