@@ -82,6 +82,7 @@ async function load(route, payload) {
     const body = add(box, "div", "", "emailBody");
     const buttons = add(area, "div", "", "previewActions");
     const details = [
+      document.getElementById("scope").textContent,
       b.reference,
       b.visit,
       b.adult + " adult · " + b.child + " child · " + fmt(b.cents / 100),

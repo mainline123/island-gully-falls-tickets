@@ -33,8 +33,10 @@ test("Local mobile checkout and database invariants", async (t) => {
   await p.click("text=Try again");
   await p.check("#consent");
   await p.click("#demoCheckout");
+  await p.waitForSelector("#result >> text=Admission only");
   await p.click("text=Simulate approval");
   await p.waitForSelector("figure img");
+  assert.match(await p.innerText("#result"), /Transportation is not included/);
   const b = rows("bookings")[1];
   assert.ok(b.consentedAt);
   assert.equal(b.cents, 4000);
@@ -45,6 +47,7 @@ test("Local mobile checkout and database invariants", async (t) => {
   );
   await p.reload();
   await p.waitForSelector("figure img");
+  assert.match(await p.innerText("#result"), /Transportation is not included/);
   const images = await p
     .locator("figure img")
     .evaluateAll((els) => els.map((e) => e.src));
