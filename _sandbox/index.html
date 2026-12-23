@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Island Gully Falls | Tickets — Sandbox</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        color: #17343c;
+        background: #f2faf9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      header {
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px max(20px, calc((100vw - 1120px) / 2));
+        gap: 20px;
+        box-shadow: 0 2px 10px #1232;
+      }
+      header img {
+        width: 155px;
+        max-height: 82px;
+        object-fit: contain;
+      }
+      header a {
+        color: #006a73;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .hero {
+        background:
+          linear-gradient(90deg, #002e35e8, #00343b70),
+          url("falls.webp") center 45% / cover;
+        min-height: 310px;
+        display: flex;
+        align-items: center;
+        color: #fff;
+      }
+      .inner {
+        width: min(1100px, calc(100% - 36px));
+        margin: auto;
+      }
+      .hero h1 {
+        font-size: clamp(32px, 5vw, 55px);
+        max-width: 680px;
+        line-height: 1.08;
+        margin: 12px 0;
+      }
+      .hero p {
+        max-width: 580px;
+        line-height: 1.5;
+      }
+      .pill {
+        display: inline-block;
+        background: #b4edda;
+        color: #00434b;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-weight: 750;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 25px;
+        padding: 30px 0 60px;
+      }
+      h2 {
+        margin: 0 0 7px;
+      }
+      .muted {
+        color: #577179;
+        font-size: 14px;
+      }
+      .panel {
+        background: #fff;
+        border-radius: 17px;
+        padding: 24px;
+        box-shadow: 0 5px 24px #17343c12;
+      }
+      .ticket {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #dbeae9;
+        border-radius: 13px;
+        padding: 16px;
+        margin-top: 12px;
+        gap: 10px;
+      }
+      .ticket strong {
+        display: block;
+      }
+      .ticket small {
+        color: #60777c;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .qty button {
+        height: 34px;
+        width: 34px;
+        border: 1px solid #91c8c3;
+        border-radius: 9px;
+        background: #ecf9f6;
+        font-size: 22px;
+        cursor: pointer;
+        color: #075a61;
+      }
+      .qty output {
+        min-width: 20px;
+        text-align: center;
+        font-weight: 800;
+      }
+      label {
+        display: block;
+        font-weight: 700;
+        font-size: 14px;
+        margin: 17px 0 7px;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #c8d9d9;
+        border-radius: 9px;
+        font: inherit;
+      }
+      .summary {
+        position: sticky;
+        top: 18px;
+        align-self: start;
+      }
+      .sumrow {
+        display: flex;
+        justify-content: space-between;
+        margin: 14px 0;
+      }
+      .total {
+        font-size: 23px;
+        font-weight: 800;
+        border-top: 1px solid #ddd;
+        padding-top: 16px;
+      }
+      .cta {
+        width: 100%;
+        background: #008b7c;
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        padding: 15px;
+        font-size: 17px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .cta:disabled {
+        background: #8eaaa7;
+        cursor: not-allowed;
+      }
+      .notice {
+        background: #fff6d8;
+        color: #705313;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 13px;
+        margin-top: 17px;
+      }
+      .ref {
+        background: #e8f7f2;
+        border: 1px solid #a8d9cd;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 14px;
+        margin: 15px 0;
+      }
+      .foot {
+        text-align: center;
+        padding: 30px;
+        font-size: 13px;
+        color: #59727a;
+      }
+      @media (max-width: 760px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .summary {
+          position: static;
+        }
+        header img {
+          width: 120px;
+        }
+        .hero {
+          min-height: 275px;
+        }
+      }
+      .previewActions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .secondary {
+        border: 1px solid #0d807b;
+        color: #086a68;
+        background: #fff;
+        border-radius: 9px;
+        padding: 11px 15px;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      .emailPreview {
+        margin-top: 18px;
+        border: 1px solid #cfe2df;
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .emailHead {
+        background: #063f46;
+        color: white;
+        padding: 19px;
+      }
+      .emailBody {
+        padding: 20px;
+        background: #fff;
+      }
+      .emailBody p {
+        line-height: 1.55;
+      }
+      .fakeQR {
+        width: 150px;
+        height: 150px;
+        background: repeating-linear-gradient(
+          45deg,
+          #17343c 0 4px,
+          #fff 4px 8px
+        );
+        border: 12px solid #fff;
+        outline: 1px solid #ccd7d6;
+        margin: 18px auto;
+      }
+      .tag {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 7px;
+        background: #fff4ce;
+        color: #7b5c00;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .demoResult {
+        margin-top: 15px;
+      }
+      .demoBox {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid #dce8e6;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .panel {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .emailBody img {
+        display: block;
+        width: min(100%, 259px);
+        margin: auto;
+      }
+      .ticket {
+        flex-wrap: wrap;
+      }
+      input[type="checkbox"] {
+        width: auto;
+      }
+      button:disabled {
+        opacity: 0.65;
+      }
+      .emailBody figure {
+        margin: 16px 0;
+        text-align: center;
+        border-top: 1px dashed #8ebdb7;
+        padding-top: 14px;
+      }
+      .emailBody p {
+        white-space: pre-line;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="logo.webp" alt="Island Gully Falls" /><a
+        href="https://www.islandgullyfalls.com/"
+        target="_blank"
+        rel="noopener"
+        >Official attraction ↗</a
+      >
+    </header>
+    <section class="hero">
+      <div class="inner">
+        <span class="pill">OCHO RIOS · JAMAICA · TEST ONLY</span>
+        <h1>Discover the Authentic Blue Hole Experience</h1>
+        <p>
+          Swim in turquoise natural pools, explore waterfalls and make
+          unforgettable memories. Choose your tickets below.
+        </p>
+      </div>
+    </section>
+    <main class="inner layout">
+      <section class="panel">
+        <h2>Book your adventure</h2>
+        <p class="muted">
+          Use fictional guest details only. Illustrative ticket prices shown in
+          USD. Resident prices and eligibility can be added after confirmation.
+        </p>
+        <div id="ref" class="ref" hidden></div>
+        <label for="date">Preferred visit date</label
+        ><input id="date" type="date" />
+        <div class="ticket">
+          <div>
+            <strong>Adult admission</strong><small>Non-resident · US$25</small>
+          </div>
+          <div class="qty">
+            <button aria-label="Remove adult" data-type="adult" data-delta="-1">
+              −</button
+            ><output id="adult">1</output
+            ><button aria-label="Add adult" data-type="adult" data-delta="1">
+              +
+            </button>
+          </div>
+        </div>
+        <div class="ticket">
+          <div>
+            <strong>Child admission</strong
+            ><small>Age 10 and under · US$15</small>
+          </div>
+          <div class="qty">
+            <button aria-label="Remove child" data-type="child" data-delta="-1">
+              −</button
+            ><output id="child">0</output
+            ><button aria-label="Add child" data-type="child" data-delta="1">
+              +
+            </button>
+          </div>
+        </div>
+        <label for="name">Guest name</label
+        ><input
+          id="name"
+          placeholder="First and last name"
+          autocomplete="name"
+        /><label for="email">Email for e-tickets</label
+        ><input
+          id="email"
+          type="email"
+          placeholder="guest@example.com"
+          autocomplete="email"
+        /><label for="phone">Phone (optional)</label
+        ><input
+          id="phone"
+          type="tel"
+          placeholder="+1 876 555 0123"
+          autocomplete="tel"
+        />
+        <p class="muted">No messages will be sent.</p>
+        <label
+          ><input type="checkbox" id="consent" /> I would like occasional Island
+          Gully Falls offers by email (optional).</label
+        >
+      </section>
+      <aside class="panel summary">
+        <h2>Your booking</h2>
+        <div class="sumrow">
+          <span>Adults</span><span id="adultTotal">US$25.00</span>
+        </div>
+        <div class="sumrow">
+          <span>Children</span><span id="childTotal">US$0.00</span>
+        </div>
+        <div class="sumrow total">
+          <span>Subtotal</span><span id="total">US$25.00</span>
+        </div>
+        <p class="muted">
+          Taxes, fees, refunds and ticket terms to be confirmed with Island
+          Gully Falls.
+        </p>
+        <button class="cta" type="button" id="demoCheckout">
+          Review test booking
+        </button>
+        <div class="notice">
+          Local sandbox · Fictional details are saved on this computer. No
+          payment, email or admission.
+        </div>
+        <p id="error" role="alert"></p>
+        <div id="result" aria-live="polite"></div>
+      </aside>
+    </main>
+    <footer class="foot">Island Gully Falls · VMM booking sandbox</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
